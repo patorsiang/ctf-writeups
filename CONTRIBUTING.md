@@ -30,10 +30,10 @@ Start from [templates/cylabacademy-challenge-readme.md](templates/cylabacademy-c
 The writeup is how I find out whether I learned something, not just a record
 that the challenge got solved.
 
-- **Prediction first.** Before any hint, tool, or AI help, write one line in
-  `## Prediction`: "I think this is X because Y." Don't edit it afterward. Score
-  it once solved.
-- **Solve Log during the solve.** Write `## Solve Log` in my own words while
+- **Guess first.** Before any hint, tool, or AI help, write one line in
+  `## My Guess`: "I think it's ___ because ___." Don't edit it afterward. Say
+  whether you were right once solved.
+- **What I Did, during the solve.** Write `## What I Did` in my own words while
   working, wrong guesses included. Don't polish it afterward. Claude can help
   tidy the walkthrough, but not the log.
 - **Re-solve anything I needed help on.** About 7 days later, redo it cold: no notes,

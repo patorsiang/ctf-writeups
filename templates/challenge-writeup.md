@@ -17,23 +17,16 @@
 
 Summarize what the challenge gives you and what it asks you to recover.
 
-## Prediction
+## My Guess
 
-Write this before any hint, tool, or AI help, and don't edit it afterward:
-"I think this is X because Y." Score it once solved: right / partly / wrong,
-and say what you missed.
+- I think it's ___ because ___
+- Was I right?
 
-- Guess:
-- Score:
+## What I Did
 
-## Solve Log
-
-Write this while you solve, in your own words, including wrong guesses. Don't
-tidy it up afterward. One entry per hypothesis:
-
-- **Thought:** what I suspected and why
-  - **Tried:** command, input, or code
-  - **Result:** what happened, and what it ruled in or out
+- **Thought:** I think ___ because ___
+  - **Tried:** I did ___
+  - **Result:** I saw ___
 
 ## Key Idea
 

@@ -18,27 +18,20 @@
 
 Summarize what the challenge provides and what it asks you to recover or prove.
 
-## Prediction
+## My Guess
 
-Write this before any hint, tool, or AI help, and don't edit it afterward:
-"I think this is X because Y." Score it once solved: right / partly / wrong,
-and say what you missed.
-
-- Guess:
-- Score:
+- I think it's ___ because ___
+- Was I right?
 
 ## First Observations
 
 Record the first facts before solving: file types, source snippets, network behavior, visible hints, or constraints.
 
-## Solve Log
+## What I Did
 
-Write this while you solve, in your own words, including wrong guesses. Don't
-tidy it up afterward. One entry per hypothesis:
-
-- **Thought:** what I suspected and why
-  - **Tried:** command, input, or code
-  - **Result:** what happened, and what it ruled in or out
+- **Thought:** I think ___ because ___
+  - **Tried:** I did ___
+  - **Result:** I saw ___
 
 ## Key Idea
 
