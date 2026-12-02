@@ -100,3 +100,4 @@ During the competition sprint, a re-solve is logged as an F-track drill in the p
 Use this section for challenges that look interesting but are not worth starting yet.
 
 -
+| 2026-12-09 | SSTI1 | [writeup](challenges/challenge-library/ssti1/README.md) | |
