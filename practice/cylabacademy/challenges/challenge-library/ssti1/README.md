@@ -79,5 +79,5 @@ content={{ lipsum.__globals__['os'].popen('cat flag').read() }}
 ## Follow-Up
 
 - Re-solve cold on 2026-12-09: rebuild the payload from scratch, no search.
-- Topic note: start a `notes/web/ssti.md` with the fingerprint table and the
-  `__globals__` vs `__subclasses__` routes.
+- Topic note: [notes/web.md § Server-Side Template Injection](../../../../notes/web.md#server-side-template-injection-ssti)
+  — fingerprint table, the ladder, and which `__globals__`/`__subclasses__` form to use when.
