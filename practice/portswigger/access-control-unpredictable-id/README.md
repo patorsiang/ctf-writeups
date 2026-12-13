@@ -7,6 +7,14 @@
 ## My Guess
 <!-- yours only -->
 
+I had no guess before poking — I took a hint instead (so this wasn't my own call):
+
+> **Hint 1 (from Claude, not me):** the account page won't leak another user's GUID. Look
+> where the site shows *who made content* — e.g. a blog post's author. That's where the id leaks.
+
+Next time: on the final there's no hint, so I need to reach this myself — "unguessable id →
+hunt where it leaks" is the pattern to remember.
+
 ## What I Did
 <!-- yours, in your own words -->
 
