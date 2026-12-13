@@ -17,7 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates curl file binutils binutils-x86-64-linux-gnu \
         gdb-multiarch qemu-user libc6-amd64-cross \
         python3 python3-venv python3-dev build-essential \
-        checksec steghide netcat-openbsd patchelf less vim-tiny \
+        checksec steghide netcat-openbsd patchelf less vim-tiny sqlmap \
     && rm -rf /var/lib/apt/lists/*
 
 RUN curl -fsSL -o /tmp/pwndbg.deb \
