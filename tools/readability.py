@@ -7,8 +7,8 @@
 
 Measures PROSE only: fenced code, inline code, HTML comments, link URLs and
 markdown markup are stripped first, so code blocks don't skew the score.
-Flesch-Kincaid grade band default 5-12: readable by a 15-20 year old (and younger),
-not academic. Ceiling matters most; the floor 5 just catches a non-prose dump.
+Flesch-Kincaid grade band default 6-10: balanced for teaching, centered on the
+house style (~7-8). Ceiling keeps it readable by a 15-20yo; floor flags over-simplifying.
 """
 import argparse
 import re
@@ -67,8 +67,8 @@ def _selftest():
 def main():
     ap = argparse.ArgumentParser(description="write-up readability gate")
     ap.add_argument("file", nargs="?")
-    ap.add_argument("--min", type=float, default=5.0, help="min FK grade (sanity floor)")
-    ap.add_argument("--max", type=float, default=12.0, help="max FK grade (ceiling that matters)")
+    ap.add_argument("--min", type=float, default=6.0, help="min FK grade (flags over-simplifying)")
+    ap.add_argument("--max", type=float, default=10.0, help="max FK grade (keeps it teaching-grade)")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
     if args.selftest:
