@@ -39,7 +39,7 @@ Now it's the basic lab again — swap the id for carlos's GUID, keep your own se
 GET /my-account?id=e2099cbc-d47c-4ce4-8ccf-5be608ad2198
 ```
 
-The response is carlos's account page: `Your API Key is: <carlos-api-key>`.
+The response is carlos's account page: `Your API Key is: vXXMsV9…` (full 32-char token).
 Submit it. Solved.
 
 ```mermaid
@@ -80,5 +80,5 @@ record?*), never rely on the id being secret.
 ## Flag
 
 ```text
-carlos's API key — a 32-char token on his account page (per-instance; the lab resets it)
+carlos's API key, e.g. vXXMsV9… — a 32-char token on his account page (per-instance; resets)
 ```
