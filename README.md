@@ -85,6 +85,7 @@ docs/
 | [picoGym](practice/picogym/README.md) | Legacy picoGym challenge files, scripts, notebooks, and learning notes |
 | [OverTheWire](practice/overthewire/README.md) | Bandit notes and Linux fundamentals practice |
 | [SecPlayground](practice/secplayground/README.md) | Web security playground notes |
+| [PortSwigger](practice/portswigger/README.md) | Web Security Academy labs, worked no-AI for final prep |
 
 ## Writeup Quality Bar
 
