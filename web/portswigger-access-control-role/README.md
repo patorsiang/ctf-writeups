@@ -45,6 +45,8 @@
 ## My Guess
 <!-- yours only — the AI never writes here. What you think the approach is BEFORE poking. -->
 
+The question hinted at "a forgeable cookie", so before poking I figured the bug was a value
+in my own cookie I could tamper with — probably some admin/role flag I'd flip to get in.
 
 ## What I Did
 <!-- yours only. Your running log in your own words. -->
