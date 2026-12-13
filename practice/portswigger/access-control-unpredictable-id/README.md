@@ -1,83 +1,22 @@
-<!--
-  COPY THIS FOLDER PER CHALLENGE:
-    cp -r ~/Dev/ctf-training/_challenge-template <dest>/<challenge-name>
-  dest = events/<event>/   competition (private until the publish gate)
-         ~/Dev/ctf-writeups/<cat>/   practice
-
-  TWO FILES, TWO JOBS:
-  - README.md  (this)  = ONE shared working + solve record. Every AI (claude, codex,
-    anyone else) appends here and tags its entries — so work pools, never scatters.
-  - WRITEUP.md         = official beginner-standard teaching write-up. Polished, on solve.
-
-  ONE PATTERN, TWO MODES (same two files; only who fills README changes):
-  - No-AI (final prep / F-track): YOU solve and fill README — My Guess, What I Did. The
-    AI-solve sections (Analyse..Try) stay empty. Solo + easy + one-shot -> WRITEUP alone
-    is enough; keep README only when a working log or your guess/notes add value.
-  - AI-allowed (qualifier / Q-track): Codex drives all steps into README (tagged),
-    Claude verifies the flag. You still own My Guess / What I Did either way.
-
-  THE METHOD (work AND record it in this order): Question -> Analyse -> Research -> Plan -> Try.
-  In Plan, list EVERY viable approach, not just the first; in Try, work them and record which
-  succeed. Keep every path here. WRITEUP distils the one cleanest.
-  Append as you go, before any handoff or stop. Tag entries: (claude)/(codex).
-
-  THE LOOP + EXITS: each Try states a hypothesis (if X then Y); a Try that teaches nothing ->
-  change the Plan, don't repeat it. Loop Try -> Analyse while you keep learning. Exit ONLY on:
-  (a) flag -> write WRITEUP; (b) timebox -> PARK, writing "current state + what's next" so it
-  resumes. Timebox: 10 min no new info -> step back to Analyse; 2 full loops stuck -> park.
-
-  SOLVING BY AI (only where AI is allowed — the qualifier, NOT the no-AI final):
-  Codex runs ALL steps first — Question -> Analyse -> Research -> Plan -> Try. Claude sets up
-  the dir + any harness/oracle, kicks it off (codex exec -C <dir> -s workspace-write), and has
-  Codex append its (codex) entries here and self-validate.
-  Claude ALWAYS re-runs to verify the flag against the target (Codex output is a claim, not a
-  flag) — that part is never delegated. Claude covers every FALL: owns offensive pwn (Codex
-  refuses it), and takes over if Codex's cyber-filter aborts or it stalls — finish the solver,
-  never re-prompt Codex to dodge a safeguard. (If auto-mode blocks Claude from launching codex
-  exec, the user runs it with a ! line.)
--->
-
-# User ID controlled by request parameter, with unpredictable user IDs — Web / Access Control, Apprentice   <!-- add: **SOLVED** · solved by: you|claude|codex -->
+# User ID controlled by request parameter, with unpredictable user IDs — Web / Access Control, Apprentice — **SOLVED** · solved by: you (no AI, hint 1)
 
 - **Link:** <https://portswigger.net/web-security/access-control/lab-user-id-controlled-by-request-parameter-with-unpredictable-user-ids>
-- **Goal / "flag":** log in as `wiener:peter`, find **carlos**'s user id (a GUID), then read his **API key** and submit it.
+- **Goal:** log in as `wiener:peter`, find **carlos**'s user id (a GUID), read his **API key**, submit it.
+- Full teaching write-up: [WRITEUP.md](WRITEUP.md) · automated solve: [solve.py](solve.py)
 
 ## My Guess
-<!-- yours only — the AI never writes here. What you think the approach is BEFORE poking. -->
-
+<!-- yours only -->
 
 ## What I Did
-<!-- yours only. Your running log in your own words. -->
+<!-- yours, in your own words -->
 
+1. Same `id` swap as lab 1 — but the id is a random GUID now, so I needed carlos's first.
+2. Took a nudge: the leak isn't on the account page, it's wherever the site shows who made
+   content. Looked at the blog.
+3. Clicked blog post authors one by one. Carlos's author page URL exposed his GUID:
+   `/blogs?userId=e2099cbc-d47c-4ce4-8ccf-5be608ad2198`.
+4. Put that GUID into `/my-account?id=<guid>` → carlos's account page → API key. Submitted → solved.
 
----
-<!-- SHARED AI solve record. Every agent appends and tags its lines: (claude) / (codex).
-     Follow the five steps in order; keep it terse and factual. -->
-
-## Question
-<!-- the prompt as given + files/creds/endpoints provided. Paste it so it's not lost. -->
-PortSwigger lab (Apprentice). "This lab has a horizontal privilege escalation vulnerability on
-the user account page, but identifies users with GUIDs. To solve the lab, find the GUID for
-carlos, then submit his API key as the solution." Log in with `wiener:peter`.
-
-
-## Analyse
-<!-- what we understand: category, likely vuln, what the target does, observations. -->
-
-
-## Research
-<!-- external lookups that mattered: CVE, docs, technique name, a link. One line each. -->
-
-
-## Plan
-<!-- list EVERY viable approach (A, B, C...), each a line; rank by effort/likelihood. -->
-
-
-## Try
-<!-- attempts in order, per approach: hypothesis -> command -> expected vs actual.
-     Mark each WORKS / dead end. Record ALL that work, not just the first. -->
-
-
-
-## Artifacts
-<!-- solver file names, decoded blobs, and exactly where the flag finally came from. -->
+Reflection: clicking authors one by one was slow. Turned it into `solve.py` — logs in, scrapes
+every post's author GUID in one loop, picks carlos, reads the key. One command instead of 10 clicks.
+That's the Burp → script shift I'm practising.
