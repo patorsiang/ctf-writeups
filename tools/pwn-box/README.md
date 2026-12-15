@@ -26,7 +26,7 @@ docker run --rm -it -v "$PWD":/work ctf-pwn-box
 - `-v "$PWD":/work` mounts your current folder into `/work` (the container's working dir), so
   files you edit on the Mac are instantly visible inside, and vice-versa.
 - `--rm` throws the container away on exit; your files stay because they live on the host.
-- You land in `bash` inside `/work`.
+- You land in `zsh` (tab completion on) inside `/work`. Run `bash` if you need it.
 
 ## Debug an x86-64 binary
 
