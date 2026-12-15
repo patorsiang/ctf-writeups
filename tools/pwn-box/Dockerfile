@@ -17,11 +17,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates curl file binutils binutils-x86-64-linux-gnu \
         gdb-multiarch qemu-user libc6-amd64-cross \
         python3 python3-venv python3-dev build-essential \
-        checksec steghide netcat-openbsd patchelf less vim-tiny sqlmap zsh \
+        checksec steghide netcat-openbsd patchelf less vim-tiny sqlmap zsh zsh-autosuggestions \
     && rm -rf /var/lib/apt/lists/*
 
 # Without a .zshrc, zsh opens its newuser wizard on every --rm run.
-RUN printf '%s\n' 'autoload -Uz compinit && compinit' 'PROMPT="%n@%m:%~%# "' > /root/.zshrc
+# Suggestions also use completion: --rm throws history away each run.
+RUN printf '%s\n' \
+        'autoload -Uz compinit && compinit' \
+        "zstyle ':completion:*' menu select" \
+        'ZSH_AUTOSUGGEST_STRATEGY=(history completion)' \
+        'source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh' \
+        'PROMPT="%n@%m:%~%# "' > /root/.zshrc
 
 RUN curl -fsSL -o /tmp/pwndbg.deb \
         "https://github.com/pwndbg/pwndbg/releases/download/${PWNDBG_VERSION}/pwndbg_${PWNDBG_VERSION}_arm64.deb" \
