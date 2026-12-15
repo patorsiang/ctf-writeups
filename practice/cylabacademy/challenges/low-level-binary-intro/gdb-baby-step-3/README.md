@@ -6,7 +6,7 @@
 - Learning Path: Low Level Binary Intro
 - Category: Reverse Engineering / x86-64
 - Difficulty: Easy
-- Status: Solved (F-track, no AI solving, hint level 3); portal acceptance not confirmed
+- Status: Solved (F-track, no AI solving, hint level 3); accepted on CyLab
 - Started: 2026-12-15 14:26
 - Completed: 2026-12-15 15:15 (49 min, 19 min over the 30 min box)
 - Re-solve: due 2026-12-22
