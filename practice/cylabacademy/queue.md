@@ -25,6 +25,7 @@ During the competition sprint, a re-solve is logged as an F-track drill in the p
 | Due | Challenge | Link | Result |
 | --- | --- | --- | --- |
 | 2026-12-22 | CyLab Academy GDB Baby Step 3 | [writeup](challenges/low-level-binary-intro/gdb-baby-step-3/README.md) | |
+| 2026-12-23 | CyLab Academy ASCII FTW | [writeup](challenges/low-level-binary-intro/ascii-ftw/README.md) | |
 | 2026-12-21 | CyLab Academy GDB Baby Step 1 | [writeup](challenges/low-level-binary-intro/gdb-baby-step-1/README.md) | |
 | 2026-11-26 | CyLab Academy Bit-O-Asm-2 | [writeup](challenges/low-level-binary-intro/bit-o-asm-2/README.md) | |
 | 2026-11-26 | CyLab Academy Bit-O-Asm-1 | [writeup](challenges/low-level-binary-intro/bit-o-asm-1/README.md) | |
