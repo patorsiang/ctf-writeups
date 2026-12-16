@@ -60,6 +60,44 @@ The flag text itself says why this works: "it's just a string".
 
 `fls` reads the filesystem, which is the "table of contents" of the disk. `strings` ignores the filesystem and reads the raw bytes, so it also finds text in deleted files and in empty space.
 
+## Which File Was the Flag In?
+
+After the solve, I worked backwards from the `strings` hit to find the file that holds the flag. There are three ways to choose an inode for `icat`:
+
+1. **By name:** `fls -r disko-1.dd | grep -i -E 'flag|secret|\.txt|\.png'`. Nothing matched here, because the disk only holds normal Linux programs.
+2. **Deleted files:** `fls -r -d disko-1.dd` lists them, and each line has an inode.
+3. **Work back from `strings`**, which is the way that found it here:
+
+```sh
+strings -t d disko-1.dd | grep academy   # 29779344 academy{...}  (-t d = byte position)
+echo $((29779344 / 512))                 # 58162  (sector size is 512, from fsstat)
+ifind -d 58162 disko-1.dd                # 899665  (the inode that owns that sector)
+ffind disko-1.dd 899665                  # /bin/kali-treecd
+```
+
+| Tool | What it does |
+| --- | --- |
+| `strings -t d` | Prints each string with its position in the image, counted in bytes. |
+| `fsstat` | Shows the filesystem layout, such as the sector size (512 bytes here). |
+| `ifind -d <sector>` | Finds the inode that owns a sector. |
+| `ffind <inode>` | Turns an inode back into a file name. |
+| `istat <inode>` | Shows a file's size and the sectors it uses. |
+
+### The Flag Was in Slack Space
+
+```sh
+icat disko-1.dd 899665 | strings | grep academy      # nothing
+icat -s disko-1.dd 899665 | strings | grep academy   # academy{...}
+```
+
+`istat disko-1.dd 899665` explains why plain `icat` misses it:
+
+- The file is 1832 bytes long.
+- It uses 4 sectors on the disk (58159 to 58162), which is 2048 bytes of space.
+- The last 216 bytes are **slack space**, which is room the file owns but does not use, and the flag sits there.
+
+Plain `icat` stops at the end of the file, while `icat -s` also prints the slack. `strings` on the whole image ignores files completely, which is why it found the flag straight away. I can't tell if the author put it there on purpose, or if that is just where the bytes landed.
+
 ## The Forensics Loop
 
 Start with the cheapest and widest tool, and only move to slower and more targeted tools when it finds nothing.
@@ -103,4 +141,6 @@ academy{1t5_ju5t_4_5tr1n9_19d7626c}
 - On a disk image, try `strings | grep <flag format>` before any filesystem tool.
 - `fls` only shows names, and the flag can be in the contents, in a deleted file, or in empty space.
 - Use the platform's own flag format when searching, which is `academy{` on CyLab.
+- If `strings` finds a flag but `icat` does not, try `icat -s`, because the flag may be in slack space.
+- Anything in `<angle brackets>` in a command is a placeholder, so replace the whole thing, brackets included.
 - `cd` into the drill folder first, or use full paths, because a wrong folder cost two failed tries.
