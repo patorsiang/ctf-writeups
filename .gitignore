@@ -15,6 +15,7 @@ __pycache__/
 
 # Logs
 *.log
+!practice/cylabacademy/challenges/challenge-library/log-hunt/download/server.log
 
 # Archives / binaries
 *.zip
