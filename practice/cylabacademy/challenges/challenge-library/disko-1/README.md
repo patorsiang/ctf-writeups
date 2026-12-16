@@ -20,8 +20,7 @@ Source: [CyLab Academy: DISKO 1](https://learn.cylabacademy.org/library/505).
 
 ## First Observations
 
-- `disko-1.dd.gz` is a gzip file that unpacks to a 50 MB `disko-1.dd`.
-- After unpacking, the file was first saved as `disko-1.dd.webp`, but `file` showed it is really a disk image, so the name can't be trusted.
+- `disko-1.dd.gz` is a gzip file that unpacks to a 50 MB `disko-1.dd`, which was first saved as `disko-1.dd.webp` until `file` showed that it is really a disk image, so the name can't be trusted.
 
 ```text
 $ file disko-1.dd
@@ -64,7 +63,7 @@ The flag text itself says why this works: "it's just a string".
 
 After the solve, I worked backwards from the `strings` hit to find the file that holds the flag. There are three ways to choose an inode for `icat`:
 
-1. **By name:** `fls -r disko-1.dd | grep -i -E 'flag|secret|\.txt|\.png'`. Nothing matched here, because the disk only holds normal Linux programs.
+1. **By name:** `fls -r disko-1.dd | grep -i -E 'flag|secret|\.txt|\.png'` searches the names, but nothing matched here because the disk only holds normal Linux programs.
 2. **Deleted files:** `fls -r -d disko-1.dd` lists them, and each line has an inode.
 3. **Work back from `strings`**, which is the way that found it here:
 
@@ -92,9 +91,8 @@ icat -s disko-1.dd 899665 | strings | grep academy   # academy{...}
 
 `istat disko-1.dd 899665` explains why plain `icat` misses it:
 
-- The file is 1832 bytes long.
-- It uses 4 sectors on the disk (58159 to 58162), which is 2048 bytes of space.
-- The last 216 bytes are **slack space**, which is room the file owns but does not use, and the flag sits there.
+- The file is 1832 bytes long, but it uses 4 sectors on the disk (58159 to 58162), which is 2048 bytes of space.
+- The last 216 bytes of that space are **slack space**, which is room the file owns but does not use, and the flag sits there.
 
 Plain `icat` stops at the end of the file, while `icat -s` also prints the slack. `strings` on the whole image ignores files completely, which is why it found the flag straight away. I can't tell if the author put it there on purpose, or if that is just where the bytes landed.
 
