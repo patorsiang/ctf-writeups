@@ -1,4 +1,4 @@
-# Linux pwn/RE box for an Apple Silicon Mac.
+# Linux pwn/RE & forensics box for an Apple Silicon Mac.
 # gdb can't debug natively on macOS arm64, and gdb under x86 emulation is unreliable.
 # This is a native arm64 container: x86-64 binaries run under qemu-user, and
 # gdb-multiarch / pwndbg attach to qemu's gdb stub.
@@ -17,7 +17,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates curl file binutils binutils-x86-64-linux-gnu \
         gdb-multiarch qemu-user libc6-amd64-cross \
         python3 python3-venv python3-dev build-essential \
-        checksec steghide netcat-openbsd patchelf less vim-tiny sqlmap zsh zsh-autosuggestions \
+        checksec netcat-openbsd patchelf less vim-tiny sqlmap zsh zsh-autosuggestions \
+        steghide binwalk libimage-exiftool-perl xxd foremost pngcheck tesseract-ocr \
     && rm -rf /var/lib/apt/lists/*
 
 # Without a .zshrc, zsh opens its newuser wizard on every --rm run.
@@ -34,7 +35,7 @@ RUN curl -fsSL -o /tmp/pwndbg.deb \
     && apt-get update && apt-get install -y /tmp/pwndbg.deb \
     && rm -rf /tmp/pwndbg.deb /var/lib/apt/lists/*
 
-RUN python3 -m venv /opt/pwn && /opt/pwn/bin/pip install --no-cache-dir pwntools
+RUN python3 -m venv /opt/pwn && /opt/pwn/bin/pip install --no-cache-dir pwntools pillow
 ENV PATH="/opt/pwn/bin:${PATH}"
 
 WORKDIR /work
