@@ -41,6 +41,36 @@ Always run `file` before anything else — extensions are lies, magic bytes are 
 
 > Example: [Cybersplash Image Repair](../events/2026/cybersplash/misc/image-repair/README.md)
 
+### Bit-plane stego (LSB / MSB)
+
+A pixel channel (R/G/B) is one byte = 8 bits. Each bit has a place value:
+
+```
+bit:          7    6    5    4    3    2    1    0
+value:      128   64   32   16    8    4    2    1
+          <-- MSB                           LSB -->
+```
+
+- **LSB (bit 0, value 1):** flipping it is invisible -> the usual hiding spot, so it's the first thing tested.
+- **MSB (bit 7, value 128):** flipping it visibly scars the image. Hiding here *defeats LSB tests* but leaves a visible "artifact".
+- **Read any bit in code:** `(value >> n) & 1`. LSB = `& 1`; MSB = `>> 7 & 1`; any plane = `>> n & 1`.
+
+**Method:** save all 8 planes of each channel and eyeball them. The data is in the plane that is **wrong for its position** -- noise in a high bit (should be structure) or flat structure in a low bit (should be noise).
+
+```python
+from PIL import Image; import numpy as np
+arr = np.array(Image.open('img.png').convert('RGB'))
+for ci,cn in enumerate('RGB'):
+    for b in range(8):
+        Image.fromarray((((arr[:,:,ci]>>b)&1)*255).astype('uint8')).save(f'planes/{cn}_bit{b}.png')
+# extract a bitstream from one bit position (try 0 then 7):
+raw = np.packbits((arr.flatten()>>7)&1).tobytes()   # MSB stream -> file/text
+```
+
+Tools: `zsteg -a img.png` (auto LSB/plane scan, PNG/BMP), `stegsolve.jar` (GUI plane browser), `steghide extract -sf img.jpg` (often password-protected).
+
+> Example: [MSB](../../ctf-training/events/2026-12-20-final-mock/msb/README.md) -- flag hidden in the **MSB**; plane scan shows bit 7 is noise where it should be structure; extract `(arr>>7)&1` -> hidden Don Quixote text with the flag. (private training repo)
+
 ## Repo Examples
 
 - [TCP1P Skibidi Format](../events/2024/tcp1p/forensics/skibidi-format/README.md)
