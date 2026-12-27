@@ -76,6 +76,7 @@ docs/
 | [LA CTF](events/2025/la-ctf/README.md) | 2025 | Web, crypto, misc, rev, and welcome writeups |
 | [STDiOCTF](events/2025/stdioctf/README.md) | 2025 | Unsorted notebook and archive material |
 | [Cybersplash](events/2026/cybersplash/README.md) | 2026 | Misc artifacts staged for future writeups |
+| [WTCTT Final](events/2026/wtctt-final/README.md) | 2026 | Programming, misc, and forensics writeups, written after the event |
 
 ## Practice Index
 

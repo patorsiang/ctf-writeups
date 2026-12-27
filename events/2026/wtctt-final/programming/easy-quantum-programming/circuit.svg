@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Circuit that adds 1 to a 4-bit number, in six gates</title>
+<rect width="720" height="370" fill="#ffffff"/>
+<text x="20" y="86" font-size="17" fill="#1f2328">q0 (worth 1)</text>
+<line x1="140" y1="80" x2="690" y2="80" stroke="#8c959f" stroke-width="2"/>
+<text x="20" y="141" font-size="17" fill="#1f2328">q1 (worth 2)</text>
+<line x1="140" y1="135" x2="690" y2="135" stroke="#8c959f" stroke-width="2"/>
+<text x="20" y="196" font-size="17" fill="#1f2328">q2 (worth 4)</text>
+<line x1="140" y1="190" x2="690" y2="190" stroke="#8c959f" stroke-width="2"/>
+<text x="20" y="251" font-size="17" fill="#1f2328">q3 (worth 8)</text>
+<line x1="140" y1="245" x2="690" y2="245" stroke="#8c959f" stroke-width="2"/>
+<text x="20" y="306" font-size="17" fill="#1f2328">q4 (helper)</text>
+<line x1="140" y1="300" x2="690" y2="300" stroke="#8c959f" stroke-width="2"/>
+<text x="200" y="36" font-size="17" text-anchor="middle" fill="#1f2328">1</text>
+<line x1="200" y1="80" x2="200" y2="300" stroke="#0550ae" stroke-width="3"/>
+<circle cx="200" cy="80" r="7" fill="#0550ae"/>
+<circle cx="200" cy="135" r="7" fill="#0550ae"/>
+<circle cx="200" cy="300" r="16" fill="#ffffff" stroke="#0550ae" stroke-width="3"/>
+<path d="M184 300h32M200 284v32" stroke="#0550ae" stroke-width="3"/>
+<text x="285" y="36" font-size="17" text-anchor="middle" fill="#1f2328">2</text>
+<line x1="285" y1="190" x2="285" y2="300" stroke="#0550ae" stroke-width="3"/>
+<circle cx="285" cy="190" r="7" fill="#0550ae"/>
+<circle cx="285" cy="300" r="7" fill="#0550ae"/>
+<circle cx="285" cy="245" r="16" fill="#ffffff" stroke="#0550ae" stroke-width="3"/>
+<path d="M269 245h32M285 229v32" stroke="#0550ae" stroke-width="3"/>
+<text x="370" y="36" font-size="17" text-anchor="middle" fill="#1f2328">3</text>
+<line x1="370" y1="80" x2="370" y2="300" stroke="#0550ae" stroke-width="3"/>
+<circle cx="370" cy="80" r="7" fill="#0550ae"/>
+<circle cx="370" cy="135" r="7" fill="#0550ae"/>
+<circle cx="370" cy="300" r="16" fill="#ffffff" stroke="#0550ae" stroke-width="3"/>
+<path d="M354 300h32M370 284v32" stroke="#0550ae" stroke-width="3"/>
+<text x="455" y="36" font-size="17" text-anchor="middle" fill="#1f2328">4</text>
+<line x1="455" y1="80" x2="455" y2="190" stroke="#0550ae" stroke-width="3"/>
+<circle cx="455" cy="80" r="7" fill="#0550ae"/>
+<circle cx="455" cy="135" r="7" fill="#0550ae"/>
+<circle cx="455" cy="190" r="16" fill="#ffffff" stroke="#0550ae" stroke-width="3"/>
+<path d="M439 190h32M455 174v32" stroke="#0550ae" stroke-width="3"/>
+<text x="540" y="36" font-size="17" text-anchor="middle" fill="#1f2328">5</text>
+<line x1="540" y1="80" x2="540" y2="135" stroke="#0550ae" stroke-width="3"/>
+<circle cx="540" cy="80" r="7" fill="#0550ae"/>
+<circle cx="540" cy="135" r="16" fill="#ffffff" stroke="#0550ae" stroke-width="3"/>
+<path d="M524 135h32M540 119v32" stroke="#0550ae" stroke-width="3"/>
+<text x="625" y="36" font-size="17" text-anchor="middle" fill="#1f2328">6</text>
+<circle cx="625" cy="80" r="16" fill="#ffffff" stroke="#0550ae" stroke-width="3"/>
+<path d="M609 80h32M625 64v32" stroke="#0550ae" stroke-width="3"/>
+<path d="M170 335v8H400v-8" fill="none" stroke="#57606a" stroke-width="2"/>
+<text x="285.0" y="362" font-size="15" text-anchor="middle" fill="#1f2328">change q3</text>
+<path d="M425 335v8H485v-8" fill="none" stroke="#57606a" stroke-width="2"/>
+<text x="455.0" y="362" font-size="15" text-anchor="middle" fill="#1f2328">change q2</text>
+<path d="M510 335v8H570v-8" fill="none" stroke="#57606a" stroke-width="2"/>
+<text x="540.0" y="362" font-size="15" text-anchor="middle" fill="#1f2328">change q1</text>
+<path d="M595 335v8H655v-8" fill="none" stroke="#57606a" stroke-width="2"/>
+<text x="625.0" y="362" font-size="15" text-anchor="middle" fill="#1f2328">change q0</text>
+</svg>
