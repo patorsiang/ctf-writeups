@@ -5,7 +5,7 @@
 ## Metadata
 
 - Event: Women Thailand Cyber Top Talent 2026, final
-- Category: Misc
+- Category: Programming
 - Status: Practice version, written after the event
 - Files: [`solve.py`](solve.py), [`sample.txt`](sample.txt) (a small drawing to try)
 

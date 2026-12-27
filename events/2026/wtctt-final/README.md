@@ -10,7 +10,7 @@ Write-ups for five challenges from the final on 26 December 2026.
 | --- | --- | --- | --- |
 | Programming | [Easy Quantum Programming](programming/easy-quantum-programming/README.md) | Solved after the event | Binary counting, gate order, helper qubit |
 | Programming | [Math CTF](programming/math-ctf/README.md) | Practice version, new code | Sockets, whole-number maths, avoiding `eval` |
-| Misc | [Painter Robot](misc/painter-robot/README.md) | Practice version, new code | Following commands, sets, drawing with `#` |
+| Programming | [Painter Robot](programming/painter-robot/README.md) | Practice version, new code | Following commands, sets, drawing with `#` |
 | Misc | [Kedmanee](misc/kedmanee/README.md) | Written after the event | Keyboard layouts, swapping characters |
 | Forensics | [cat.jpg](forensics/cat-jpg/README.md) | Solved after the event | Hidden ZIP files, JPEG comments, Base64 |
 
